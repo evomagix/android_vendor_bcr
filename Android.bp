@@ -1,0 +1,32 @@
+android_app_import {
+    name: "BCR",
+    apk: "prebuilt/priv-app/BCR/BCR.apk",
+    presigned: true,
+    preprocessed: true,
+    skip_preprocessed_apk_checks: true,
+    privileged: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    required: [
+        "privapp_whitelist_com.chiller3.bcr",
+        "sysconfig_com.chiller3.bcr",
+    ],
+}
+
+prebuilt_etc {
+    name: "privapp_whitelist_com.chiller3.bcr",
+    product_specific: true,
+    sub_dir: "permissions",
+    src: "prebuilt/etc/permissions/privapp-permissions-com.chiller3.bcr.xml",
+    filename_from_src: true,
+}
+
+prebuilt_etc {
+    name: "sysconfig_com.chiller3.bcr",
+    product_specific: true,
+    sub_dir: "sysconfig",
+    src: "prebuilt/etc/sysconfig/config-com.chiller3.bcr.xml",
+    filename_from_src: true,
+}
